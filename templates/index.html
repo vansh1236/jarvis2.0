@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jarvis AI</title>
+</head>
+<body>
+
+<h1>🎙️ Jarvis Assistant</h1>
+
+<button onclick="start()">Speak</button>
+
+<p id="status">Click Speak</p>
+
+<p><b>You:</b> <span id="user"></span></p>
+<p><b>Jarvis:</b> <span id="jarvis"></span></p>
+
+<script>
+function start() {
+    document.getElementById('status').innerText = "Listening...";
+
+    fetch('/voice')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('user').innerText = data.user;
+        document.getElementById('jarvis').innerText = data.jarvis;
+        document.getElementById('status').innerText = "Done";
+    });
+}
+</script>
+
+</body>
+</html>
